@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+
+    <style>
+        body {
+            background: #e9e9e9;
+            font-family: serif;
+            margin: 40px;
+            user-select: none;
+        }
+
+        h1 {
+            font-size: 60px;
+        }
+
+        .welcome {
+            font-size: 35px;
+            font-style: italic;
+        }
+
+        .welcome a {
+            color: royalblue;
+        }
+
+        .formula {
+            font-size: 40px;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            font-size: 35px;
+        }
+
+        td {
+            border: 2px solid black;
+            padding: 10px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+        }
+
+        .clicker {
+            margin-top: 50px;
+        }
+
+        .clicker button {
+            width: 150px;
+            height: 50px;
+            font-size: 25px;
+        }
+
+        .counter {
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .speed {
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .calculator {
+            margin-top: 50px;
+            width: 260px;
+        }
+
+        .display {
+            width: 250px;
+            height: 50px;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            gap: 5px;
+        }
+
+        .buttons button {
+            height: 50px;
+            font-size: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Добро пожаловать!</h1>
+
+<p class="welcome">
+    Приветствуем <u>вас</u> в нашем
+    <a href="#">магазине</a>!
+</p>
+
+<div class="formula">
+    &lt;h1&gt;Теорема Пифагора&lt;/h1&gt;:
+    c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup>
+</div>
+
+<table>
+    <tr>
+        <td colspan="2">Информация</td>
+    </tr>
+
+    <tr>
+        <td>
+            Старая цена:
+            <span class="old-price">1000 ₽</span>
+        </td>
+
+        <td>
+            Новая цена: 500 ₽
+        </td>
+    </tr>
+</table>
+
+<div class="clicker">
+    <button id="clickBtn">Click</button>
+
+    <div class="counter">
+        Clicks: <span id="count">0</span>
+    </div>
+
+    <div class="speed">
+        Clicks per second:
+        <span id="cps">0</span>
+    </div>
+</div>
+
+<div class="calculator">
+    <input type="text" id="display" class="display" readonly>
+
+    <div class="buttons">
+        <button>(</button>
+        <button>)</button>
+        <button>C</button>
+        <button>/</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>*</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>-</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>+</button>
+
+        <button>0</button>
+        <button>=</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+});
+
+let count = localStorage.getItem("clicks");
+
+if (count === null) {
+    count = 0;
+}
+
+document.getElementById("count").textContent = count;
+
+let startTime = localStorage.getItem("startTime");
+
+if (startTime === null) {
+    startTime = Date.now();
+    localStorage.setItem("startTime", startTime);
+}
+
+document.getElementById("clickBtn").onclick = function() {
+    count++;
+
+    localStorage.setItem("clicks", count);
+
+    document.getElementById("count").textContent = count;
+
+    updateSpeed();
+};
+
+function updateSpeed() {
+    let now = Date.now();
+
+    let seconds = (now - startTime) / 1000;
+
+    let cps = count / seconds;
+
+    document.getElementById("cps").textContent = cps.toFixed(2);
+}
+
+updateSpeed();
+
+let display = document.getElementById("display");
+
+let expression = "";
+
+let buttons = document.querySelectorAll(".buttons button");
+
+for (let i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function() {
+        let value = this.textContent;
+
+        if (value === "C") {
+            expression = "";
+            display.value = "";
+        }
+        else if (value === "=") {
+            try {
+                let result = calculate(expression);
+
+                display.value = result;
+
+                expression = result.toString();
+            }
+            catch {
+                display.value = "Error";
+                expression = "";
+            }
+        }
+        else {
+            expression += value;
+            display.value = expression;
+        }
+    };
+}
+
+function priority(op) {
+    if (op === "+" || op === "-") {
+        return 1;
+    }
+
+    if (op === "*" || op === "/") {
+        return 2;
+    }
+
+    return 0;
+}
+
+function toPostfix(exp) {
+    let output = [];
+    let stack = [];
+    let number = "";
+
+    for (let i = 0; i < exp.length; i++) {
+        let ch = exp[i];
+
+        if (!isNaN(ch) && ch !== " ") {
+            number += ch;
+        }
+        else {
+            if (number !== "") {
+                output.push(number);
+                number = "";
+            }
+
+            if (ch === "(") {
+                stack.push(ch);
+            }
+            else if (ch === ")") {
+                while (stack.length && stack[stack.length - 1] !== "(") {
+                    output.push(stack.pop());
+                }
+
+                stack.pop();
+            }
+            else {
+                while (
+                    stack.length &&
+                    priority(stack[stack.length - 1]) >= priority(ch)
+                ) {
+                    output.push(stack.pop());
+                }
+
+                stack.push(ch);
+            }
+        }
+    }
+
+    if (number !== "") {
+        output.push(number);
+    }
+
+    while (stack.length) {
+        output.push(stack.pop());
+    }
+
+    return output;
+}
+
+function calculate(exp) {
+    let postfix = toPostfix(exp);
+
+    let stack = [];
+
+    for (let i = 0; i < postfix.length; i++) {
+        let item = postfix[i];
+
+        if (!isNaN(item)) {
+            stack.push(Number(item));
+        }
+        else {
+            let b = stack.pop();
+            let a = stack.pop();
+
+            if (item === "+") {
+                stack.push(a + b);
+            }
+
+            if (item === "-") {
+                stack.push(a - b);
+            }
+
+            if (item === "*") {
+                stack.push(a * b);
+            }
+
+            if (item === "/") {
+                stack.push(a / b);
+            }
+        }
+    }
+
+    return stack[0];
+}
+</script>
+
+</body>
+</html>

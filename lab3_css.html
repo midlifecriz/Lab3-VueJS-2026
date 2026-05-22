@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Tasks</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #e9e9e9;
+            font-family: serif;
+        }
+
+        .page1 {
+            padding: 30px 60px;
+        }
+
+        .title {
+            font-size: 70px;
+            font-weight: bold;
+        }
+
+        .welcome {
+            margin-top: 30px;
+            font-size: 40px;
+            font-style: italic;
+        }
+
+        .welcome span:nth-child(odd) {
+            color: red;
+        }
+
+        .welcome span:nth-child(even) {
+            color: blue;
+        }
+
+        .welcome a {
+            color: royalblue;
+        }
+
+        .formula {
+            margin-top: 30px;
+            font-size: 50px;
+        }
+
+        .formula span {
+            font-family: cursive;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: #6fe0e0;
+            font-size: 35px;
+        }
+
+        td {
+            border: 3px solid black;
+            padding: 20px;
+        }
+
+        .old {
+            text-decoration: line-through;
+        }
+
+        .device {
+            position: fixed;
+            top: 0;
+            right: 0;
+            background: black;
+            color: white;
+            padding: 10px;
+            font-size: 30px;
+            z-index: 1000;
+        }
+
+        .desktop {
+            display: block;
+        }
+
+        .tablet {
+            display: none;
+        }
+
+        .mobile {
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .desktop {
+                display: none;
+            }
+
+            .tablet {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tablet {
+                display: none;
+            }
+
+            .mobile {
+                display: block;
+            }
+        }
+
+        .menu {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 20px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            font-size: 25px;
+            border-bottom: 2px solid black;
+            z-index: 999;
+        }
+
+        .menu a {
+            color: black;
+            text-decoration: none;
+        }
+
+        .circle {
+            width: 60px;
+            height: 60px;
+            background: blue;
+            border-radius: 30px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .layout {
+            width: 1100px;
+            margin: 100px auto;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .nav {
+            height: 80px;
+            background: #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .nav a {
+            color: #7a52b3;
+        }
+
+        .info {
+            height: 250px;
+            background: #ddd;
+            text-align: center;
+            padding-top: 30px;
+            font-size: 25px;
+            margin-bottom: 30px;
+        }
+
+        .columns {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .col {
+            width: 31%;
+            height: 200px;
+            background: #ddd;
+            text-align: center;
+            padding-top: 20px;
+            font-size: 25px;
+        }
+
+        .footer {
+            height: 80px;
+            background: #ddd;
+            text-align: center;
+            line-height: 80px;
+            font-size: 25px;
+        }
+
+        .space {
+            height: 1000px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="device desktop">Desktop</div>
+<div class="device tablet">Tablet</div>
+<div class="device mobile">Mobile</div>
+
+<div class="menu">
+    <a href="#">Главная</a>
+    <a href="#">Каталог</a>
+    <a href="#">Контакты</a>
+    <a href="#">О нас</a>
+</div>
+
+<div class="page1">
+
+    <div class="title">
+        Добро пожаловать!
+    </div>
+
+    <div class="welcome">
+        <span>П</span><span>р</span><span>и</span><span>в</span><span>е</span><span>т</span><span>с</span><span>т</span><span>в</span><span>у</span><span>е</span><span>м</span>
+        <a href="#">вас</a>
+        в
+        <span>н</span><span>а</span><span>ш</span><span>е</span><span>м</span>
+        <a href="#">магазине</a>!
+    </div>
+
+    <div class="formula">
+        &lt;h1&gt;<span>Теорема Пифагора</span>&lt;/h1&gt;:
+        c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup>
+    </div>
+
+    <table>
+        <tr>
+            <td colspan="2">Информация</td>
+        </tr>
+
+        <tr>
+            <td>
+                Старая цена:
+                <span class="old">1000 ₽</span>
+            </td>
+
+            <td>
+                Новая цена: 500 ₽
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+<div class="circle" id="circle"></div>
+
+<div class="layout">
+
+    <div class="logo">
+        Логотип
+    </div>
+
+    <div class="nav">
+        <a href="#">Домой</a>
+        <a href="#">Товары</a>
+        <a href="#">Услуги</a>
+        <a href="#">О нас</a>
+        <a href="#">Контакты</a>
+    </div>
+
+    <div class="info">
+        Характеристика
+    </div>
+
+    <div class="columns">
+
+        <div class="col">
+            Колонка 1
+        </div>
+
+        <div class="col">
+            Колонка 2
+        </div>
+
+        <div class="col">
+            Колонка 3
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © МЕРН 2023
+    </div>
+
+</div>
+
+<div class="space"></div>
+
+<script>
+let circle = document.getElementById("circle");
+
+document.addEventListener("mousemove", function(event) {
+    circle.style.left = event.pageX - 30 + "px";
+    circle.style.top = event.pageY - 30 + "px";
+});
+</script>
+
+</body>
+</html>
